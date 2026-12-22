@@ -4,17 +4,17 @@
 
 Precios de criptomonedas en vivo en el espacio vacío de la barra de tareas de Windows 11. Son tres skins compactos para [Rainmeter](https://www.rainmeter.net/) que usan los datos públicos de Binance. No necesitas cuenta ni clave de API.
 
+**Funciona con cualquier criptomoneda que esté en Binance.** BTC, ETH y ADA son solo las que vienen por defecto: puedes [cambiarlas](#cambiar-las-monedas) editando unas pocas líneas.
+
 [![Invítame un café por PayPal](https://img.shields.io/badge/Inv%C3%ADtame%20un%20caf%C3%A9-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/juanitoduranp)
 
 ## Skins
 
 | Skin | Vista previa |
 |---|---|
-| **Candle**: una barra crece desde el centro, a la derecha en verde si la moneda sube en 24 h y a la izquierda en rojo si baja | <img src="images/candle.png" width="396" alt="Skin Candle"> |
-| **MiniChart**: gráfico de 24 h debajo del precio | <img src="images/mini-chart.png" width="348" alt="Skin MiniChart"> |
-| **BackgroundChart**: gráfico de 24 h detrás del texto, el más angosto de los tres | <img src="images/background-chart.png" width="315" alt="Skin BackgroundChart"> |
-
-*Las vistas previas son simulaciones con datos de ejemplo.*
+| **Candle**: una barra crece desde el centro, a la derecha en verde si la moneda sube en 24 h y a la izquierda en rojo si baja | <img src="images/candle.png" width="326" alt="Skin Candle"> |
+| **MiniChart**: gráfico de 24 h debajo del precio | <img src="images/mini-chart.png" width="288" alt="Skin MiniChart"> |
+| **BackgroundChart**: gráfico de 24 h detrás del texto, el más angosto de los tres | <img src="images/background-chart.png" width="270" alt="Skin BackgroundChart"> |
 
 ## Instalación
 
@@ -26,13 +26,28 @@ Precios de criptomonedas en vivo en el espacio vacío de la barra de tareas de W
 
 Si no se deja poner sobre la barra, haz clic derecho en el skin, abre **Settings**, desmarca **Keep on screen** y elige **Stay topmost** en **Position**. Para cambiar de estilo, haz clic derecho en el skin y elige **Variants**.
 
+## Cambiar las monedas
+
+Puedes seguir cualquier moneda que tenga un par en Binance. Haz clic derecho en el skin, elige **Edit skin** y edita estas líneas de `[Variables]`:
+
+```ini
+Symbol1=SOLUSDT
+Label1=SOL
+Decimals1=2
+```
+
+- `Symbol1`: el par de Binance, en mayúsculas y sin separadores (`SOLUSDT`, `XRPUSDT`, `DOGEUSDT`, `ETHBTC`...).
+- `Label1`: el nombre que se muestra en la barra.
+- `Decimals1`: los decimales del precio. Usa más en monedas de precio bajo, por ejemplo `5` para DOGE.
+
+Haz lo mismo con `2` y `3` para las otras dos monedas, guarda el archivo y refresca el skin. Si aparece `No data`, revisa que el par exista en Binance.
+
 ## Personalización
 
-Haz clic derecho en el skin, elige **Edit skin** y cambia los valores de `[Variables]`:
+Los demás valores de `[Variables]`:
 
 | Variable | Qué hace |
 |---|---|
-| `Symbol1`, `Label1`, `Decimals1` | Par de Binance (por ejemplo `SOLUSDT`), nombre que se muestra y decimales. Igual para `2` y `3` |
 | `Scale` | Tamaño general. `1` llena el alto normal de la barra |
 | `Pitch`, `ColW` | Distancia entre monedas y ancho de columna |
 | `UpCol`, `DownCol` | Colores de subida y bajada |
